@@ -9,7 +9,7 @@ This repository lists **verified, 100% client-side AI models** you can download 
 Everything runs via **WebAssembly (`wllama` v4)** and **WebGPU/WASM (`onnxruntime-web`)** — **zero cloud servers, zero API keys, and works once your files are loaded.
 
 ---
-`i am not allowed to put the model files directly in the repo , sorry for the inconvinience`
+> **i am not allowed to put the model files directly in the repo , sorry for the inconvinience
 
 ## 1. Text Chat Models (`.gguf`)
 *Upload 1 `.gguf` file (`Modality: Chat model (.gguf)`).*
