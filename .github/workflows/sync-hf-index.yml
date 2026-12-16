@@ -1,0 +1,154 @@
+name: Sync Hugging Face Compatible Models (< 2GB)
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      search_query:
+        description: 'Optional extra Hugging Face search term (leave blank for default curated scan)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  index-hf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Query Hugging Face API & Filter Deck-Compatible Models (< 2GB)
+        env:
+          EXTRA_QUERY: ${{ github.event.inputs.search_query }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+
+          MAX_BYTES = 2 * 1024 * 1024 * 1024  # 2 GB strict cap
+          HF_BASE = "https://huggingface.co"
+
+          queries = [
+              ("chat", "SmolLM2 GGUF"),
+              ("chat", "Qwen2.5-0.5B GGUF"),
+              ("chat", "Llama-68M GGUF"),
+              ("chat", "TinyLlama GGUF"),
+              ("image-text", "SmolVLM GGUF"),
+              ("image-gen", "sd-turbo onnx"),
+          ]
+          extra = os.environ.get("EXTRA_QUERY", "").strip()
+          if extra:
+              queries.insert(0, ("chat", extra))
+
+          seen = set()
+          results = []
+
+          for modality, q in queries:
+              api_url = f"{HF_BASE}/api/models?search={urllib.parse.quote(q)}&limit=15&sort=downloads&direction=-1"
+              try:
+                  req = urllib.request.Request(api_url, headers={"User-Agent": "castle-ai-bridge/1.0"})
+                  models = json.loads(urllib.request.urlopen(req, timeout=20).read().decode())
+              except Exception as e:
+                  print("Skip query", q, e)
+                  continue
+
+              for m in models:
+                  repo_id = m.get("id") or m.get("modelId")
+                  if not repo_id or repo_id in seen:
+                      continue
+                  seen.add(repo_id)
+
+                  # Fetch sibling file list with exact byte sizes
+                  try:
+                      info_url = f"{HF_BASE}/api/models/{repo_id}?blobs=true"
+                      req = urllib.request.Request(info_url, headers={"User-Agent": "castle-ai-bridge/1.0"})
+                      detail = json.loads(urllib.request.urlopen(req, timeout=20).read().decode())
+                  except Exception:
+                      continue
+
+                  siblings = detail.get("siblings") or []
+                  if modality == "chat":
+                      for f in siblings:
+                          fn = f.get("rfilename", "")
+                          sz = f.get("size") or (f.get("lfs") or {}).get("size") or 0
+                          if not fn.lower().endswith(".gguf") or "mmproj" in fn.lower():
+                              continue
+                          if sz <= 0 or sz > MAX_BYTES:
+                              continue
+                          # Keep compact quantizations that run smoothly in wllama
+                          if not any(qtag in fn.upper() for qtag in ["Q4_K_M", "Q4_0", "Q8_0", "Q5_K_M", "Q2_K"]):
+                              continue
+                          results.append({
+                              "id": f"{repo_id.replace('/', '--')}--{fn}",
+                              "name": f"{repo_id.split('/')[-1]} ({fn.split('-')[-1].replace('.gguf', '')})",
+                              "modality": "chat",
+                              "hfRepo": repo_id,
+                              "fileName": fn,
+                              "size": sz,
+                              "downloads": detail.get("downloads", 0),
+                              "hfUrl": f"{HF_BASE}/{repo_id}",
+                          })
+                          break  # 1 best quantization per repo to keep list clean
+
+                  elif modality == "image-text":
+                      dec = None
+                      proj = None
+                      for f in siblings:
+                          fn = f.get("rfilename", "")
+                          sz = f.get("size") or (f.get("lfs") or {}).get("size") or 0
+                          if not fn.lower().endswith(".gguf") or sz <= 0:
+                              continue
+                          if "mmproj" in fn.lower() and "q8_0" in fn.lower():
+                              proj = (fn, sz)
+                          elif "q8_0" in fn.lower() or "q4_k_m" in fn.lower():
+                              dec = (fn, sz)
+                      if dec and proj and (dec[1] + proj[1]) <= MAX_BYTES:
+                          results.append({
+                              "id": repo_id.replace("/", "--"),
+                              "name": f"{repo_id.split('/')[-1]} (Vision Pair)",
+                              "modality": "image-text",
+                              "hfRepo": repo_id,
+                              "fileName": dec[0],
+                              "fileName2": proj[0],
+                              "size": dec[1] + proj[1],
+                              "downloads": detail.get("downloads", 0),
+                              "hfUrl": f"{HF_BASE}/{repo_id}",
+                          })
+
+                  elif modality == "image-gen":
+                      onnx_files = [
+                          (f.get("rfilename", ""), f.get("size") or (f.get("lfs") or {}).get("size") or 0)
+                          for f in siblings
+                          if f.get("rfilename", "").lower().endswith((".onnx", ".onnx_data", "vocab.json", "merges.txt", "tokenizer.json"))
+                          and "vae_encoder" not in f.get("rfilename", "").lower()
+                          and "safety_checker" not in f.get("rfilename", "").lower()
+                      ]
+                      total_sz = sum(sz for _, sz in onnx_files)
+                      has_unet = any("unet" in fn.lower() and fn.lower().endswith(".onnx") for fn, _ in onnx_files)
+                      if has_unet and 0 < total_sz <= MAX_BYTES:
+                          results.append({
+                              "id": repo_id.replace("/", "--"),
+                              "name": f"{repo_id.split('/')[-1]} (ONNX WebGPU)",
+                              "modality": "image-gen",
+                              "hfRepo": repo_id,
+                              "fileName": f"{len(onnx_files)} ONNX bundle files",
+                              "size": total_sz,
+                              "downloads": detail.get("downloads", 0),
+                              "hfUrl": f"{HF_BASE}/{repo_id}",
+                          })
+
+          results.sort(key=lambda x: x.get("downloads", 0), reverse=True)
+          out = {"version": 1, "maxBytes": MAX_BYTES, "count": len(results), "models": results[:50]}
+          with open("hf_index.json", "w") as fp:
+              json.dump(out, fp, indent=2)
+          print(f"Indexed {len(out['models'])} deck-compatible models under 2GB.")
+          PY
+
+      - name: Commit updated hf_index.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
+          git add hf_index.json
+          git commit -m "chore(index): update Hugging Face <2GB model list" || exit 0
+          git push
