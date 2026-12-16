@@ -6,7 +6,7 @@ Curated list of tested, 100% on-device AI models (LLMs, SmolVLM vision, and SD-T
 
 This repository lists **verified, 100% client-side AI models** you can download from Hugging Face and load directly into the **Castle AI Deck** (`⚙️ Settings → + Add Model`).
 
-Everything runs locally on your own phone or PC via **WebAssembly (`wllama` v4)** and **WebGPU/WASM (`onnxruntime-web`)** — **zero cloud servers, zero API keys, and works even in Airplane Mode** once your files are loaded.
+Everything runs via **WebAssembly (`wllama` v4)** and **WebGPU/WASM (`onnxruntime-web`)** — **zero cloud servers, zero API keys, and works once your files are loaded.
 
 ---
 
@@ -39,7 +39,7 @@ Everything runs locally on your own phone or PC via **WebAssembly (`wllama` v4)*
 | :--- | :--- | :--- | :--- |
 | **[SD-Turbo (`schmuell/sd-turbo-ort-web`)](https://huggingface.co)** | `text_encoder.onnx` (`650 MB`), `unet.onnx` (`1.61 GB`), `vae_decoder.onnx`, `vocab.json`, `merges.txt` | **~2.34 GB** | Generates real images locally via WebGPU (`onnxruntime-web`) in 1–4 steps. |
 
-> **Important setup tip for `SD-Turbo`:** Hugging Face names all three `.onnx` files `model.onnx` inside separate folders (`text_encoder/`, `unet/`, `vae_decoder/`). Rename them to **`text_encoder.onnx`**, **`unet.onnx`**, and **`vae_decoder.onnx`** before selecting them in the deck! *(Mobile users can also put all 5 files into a single `.zip` and upload the `.zip` directly.)*
+> **Important setup tip for `SD-Turbo`:** Hugging Face names all three `.onnx` files `model.onnx` inside separate folders (`text_encoder/`, `unet/`, `vae_decoder/`). Rename them to **`text_encoder.onnx`**, **`unet.onnx`**, and **`vae_decoder.onnx`** before selecting them in the deck! 
 
 ---
 
