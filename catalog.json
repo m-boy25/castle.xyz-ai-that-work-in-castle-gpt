@@ -80,6 +80,67 @@
         "chat",
         "135m"
       ]
+    },
+    {
+      "id": "qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct",
+      "name": "Qwen2.5-0.5B-Instruct-GGUF (q4_k_m)",
+      "modality": "chat",
+      "fileName": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "size": 491400032,
+      "parts": [
+        "models/qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct/part_00.bin",
+        "models/qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct/part_01.bin",
+        "models/qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct/part_02.bin",
+        "models/qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct/part_03.bin",
+        "models/qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct/part_04.bin",
+        "models/qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct/part_05.bin",
+        "models/qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct/part_06.bin",
+        "models/qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct/part_07.bin",
+        "models/qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct/part_08.bin",
+        "models/qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct/part_09.bin",
+        "models/qwen2-5-0-5b-instruct-gguf-qwen2-5-0-5b-instruct/part_10.bin"
+      ],
+      "hfUrl": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "tags": [
+        "qwen",
+        "qwen2",
+        "5b",
+        "instruct",
+        "gguf",
+        "chat",
+        "gguf"
+      ]
+    },
+    {
+      "id": "qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0",
+      "name": "Qwen2.5-Coder-0.5B-Instruct-GGUF (q4_k_m)",
+      "modality": "chat",
+      "fileName": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+      "size": 491400064,
+      "parts": [
+        "models/qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0/part_00.bin",
+        "models/qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0/part_01.bin",
+        "models/qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0/part_02.bin",
+        "models/qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0/part_03.bin",
+        "models/qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0/part_04.bin",
+        "models/qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0/part_05.bin",
+        "models/qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0/part_06.bin",
+        "models/qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0/part_07.bin",
+        "models/qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0/part_08.bin",
+        "models/qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0/part_09.bin",
+        "models/qwen2-5-coder-0-5b-instruct-gguf-qwen2-5-coder-0/part_10.bin"
+      ],
+      "hfUrl": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+      "tags": [
+        "qwen",
+        "qwen2",
+        "coder",
+        "5b",
+        "instruct",
+        "gguf",
+        "chat",
+        "gguf"
+      ]
     }
   ]
 }
