@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "smollm2-135m",
+      "name": "SmolLM2-135M-Instruct (Q8_0)",
+      "modality": "chat",
+      "size": "145 MB",
+      "file": "SmolLM2-135M-Instruct-Q8_0.gguf",
+      "hfUrl": "https://huggingface.co",
+      "tags": ["fast", "mobile", "chat", "135m", "small"]
+    },
+    {
+      "id": "smollm2-360m",
+      "name": "SmolLM2-360M-Instruct (Q4_K_M)",
+      "modality": "chat",
+      "size": "220 MB",
+      "file": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
+      "hfUrl": "https://huggingface.co",
+      "tags": ["balanced", "chat", "360m", "smart"]
+    },
+    {
+      "id": "qwen25-05b",
+      "name": "Qwen2.5-0.5B-Instruct (Q4_K_M)",
+      "modality": "chat",
+      "size": "398 MB",
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "hfUrl": "https://huggingface.co",
+      "tags": ["smart", "chat", "500m", "qwen", "jokes"]
+    },
+    {
+      "id": "smolvlm-256m",
+      "name": "SmolVLM-256M-Instruct (Vision Pair)",
+      "modality": "image-text",
+      "size": "279 MB",
+      "file": "SmolVLM-256M-Instruct-Q8_0.gguf + mmproj-SmolVLM-256M-Instruct-Q8_0.gguf",
+      "hfUrl": "https://huggingface.co",
+      "tags": ["vision", "image-to-text", "camera", "photo", "256m"]
+    },
+    {
+      "id": "sd-turbo-ort",
+      "name": "SD-Turbo WebGPU (ONNX Bundle)",
+      "modality": "image-gen",
+      "size": "2.34 GB",
+      "file": "text_encoder.onnx, unet.onnx, vae_decoder.onnx, vocab.json, merges.txt",
+      "hfUrl": "https://huggingface.co",
+      "tags": ["image", "draw", "paint", "webgpu", "diffusion", "sd-turbo"]
+    }
+  ]
+}
