@@ -1,0 +1,511 @@
+{
+  "version": 1,
+  "maxBytes": 2147483648,
+  "count": 64,
+  "models": [
+    {
+      "id": "Qwen--Qwen2.5-0.5B-Instruct-GGUF--qwen2.5-0.5b-instruct-q2_k.gguf",
+      "name": "Qwen2.5-0.5B-Instruct-GGUF (q2_k)",
+      "modality": "chat",
+      "hfRepo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "fileName": "qwen2.5-0.5b-instruct-q2_k.gguf",
+      "size": 415182688,
+      "downloads": 814884,
+      "hfUrl": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF"
+    },
+    {
+      "id": "bartowski--SmolLM2-135M-Instruct-GGUF--SmolLM2-135M-Instruct-Q2_K.gguf",
+      "name": "SmolLM2-135M-Instruct-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "bartowski/SmolLM2-135M-Instruct-GGUF",
+      "fileName": "SmolLM2-135M-Instruct-Q2_K.gguf",
+      "size": 88202080,
+      "downloads": 208906,
+      "hfUrl": "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF"
+    },
+    {
+      "id": "bartowski--Qwen2.5-0.5B-Instruct-GGUF--Qwen2.5-0.5B-Instruct-Q2_K.gguf",
+      "name": "Qwen2.5-0.5B-Instruct-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "bartowski/Qwen2.5-0.5B-Instruct-GGUF",
+      "fileName": "Qwen2.5-0.5B-Instruct-Q2_K.gguf",
+      "size": 338607520,
+      "downloads": 110292,
+      "hfUrl": "https://huggingface.co/bartowski/Qwen2.5-0.5B-Instruct-GGUF"
+    },
+    {
+      "id": "ggml-org--SmolVLM-500M-Instruct-GGUF",
+      "name": "SmolVLM-500M-Instruct-GGUF (Vision Pair)",
+      "modality": "image-text",
+      "hfRepo": "ggml-org/SmolVLM-500M-Instruct-GGUF",
+      "fileName": "SmolVLM-500M-Instruct-Q8_0.gguf",
+      "fileName2": "mmproj-SmolVLM-500M-Instruct-Q8_0.gguf",
+      "size": 545590272,
+      "downloads": 75405,
+      "hfUrl": "https://huggingface.co/ggml-org/SmolVLM-500M-Instruct-GGUF"
+    },
+    {
+      "id": "TheBloke--TinyLlama-1.1B-Chat-v1.0-GGUF--tinyllama-1.1b-chat-v1.0.Q2_K.gguf",
+      "name": "TinyLlama-1.1B-Chat-v1.0-GGUF (v1.0.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF",
+      "fileName": "tinyllama-1.1b-chat-v1.0.Q2_K.gguf",
+      "size": 483116416,
+      "downloads": 70378,
+      "hfUrl": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF"
+    },
+    {
+      "id": "Qwen--Qwen2.5-Coder-0.5B-Instruct-GGUF--qwen2.5-coder-0.5b-instruct-q2_k.gguf",
+      "name": "Qwen2.5-Coder-0.5B-Instruct-GGUF (q2_k)",
+      "modality": "chat",
+      "hfRepo": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+      "fileName": "qwen2.5-coder-0.5b-instruct-q2_k.gguf",
+      "size": 415182720,
+      "downloads": 63811,
+      "hfUrl": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF"
+    },
+    {
+      "id": "ggml-org--SmolVLM-256M-Instruct-GGUF",
+      "name": "SmolVLM-256M-Instruct-GGUF (Vision Pair)",
+      "modality": "image-text",
+      "hfRepo": "ggml-org/SmolVLM-256M-Instruct-GGUF",
+      "fileName": "SmolVLM-256M-Instruct-Q8_0.gguf",
+      "fileName2": "mmproj-SmolVLM-256M-Instruct-Q8_0.gguf",
+      "size": 278824384,
+      "downloads": 61867,
+      "hfUrl": "https://huggingface.co/ggml-org/SmolVLM-256M-Instruct-GGUF"
+    },
+    {
+      "id": "unsloth--SmolLM2-135M-Instruct-GGUF--SmolLM2-135M-Instruct-Q2_K.gguf",
+      "name": "SmolLM2-135M-Instruct-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "unsloth/SmolLM2-135M-Instruct-GGUF",
+      "fileName": "SmolLM2-135M-Instruct-Q2_K.gguf",
+      "size": 88201792,
+      "downloads": 56033,
+      "hfUrl": "https://huggingface.co/unsloth/SmolLM2-135M-Instruct-GGUF"
+    },
+    {
+      "id": "TheBloke--TinyLlama-1.1B-Chat-v0.3-GGUF--tinyllama-1.1b-chat-v0.3.Q2_K.gguf",
+      "name": "TinyLlama-1.1B-Chat-v0.3-GGUF (v0.3.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "TheBloke/TinyLlama-1.1B-Chat-v0.3-GGUF",
+      "fileName": "tinyllama-1.1b-chat-v0.3.Q2_K.gguf",
+      "size": 482149856,
+      "downloads": 54474,
+      "hfUrl": "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v0.3-GGUF"
+    },
+    {
+      "id": "bartowski--SmolLM2-360M-Instruct-GGUF--SmolLM2-360M-Instruct-Q2_K.gguf",
+      "name": "SmolLM2-360M-Instruct-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+      "fileName": "SmolLM2-360M-Instruct-Q2_K.gguf",
+      "size": 218674080,
+      "downloads": 40610,
+      "hfUrl": "https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF"
+    },
+    {
+      "id": "ggml-org--SmolVLM2-500M-Video-Instruct-GGUF",
+      "name": "SmolVLM2-500M-Video-Instruct-GGUF (Vision Pair)",
+      "modality": "image-text",
+      "hfRepo": "ggml-org/SmolVLM2-500M-Video-Instruct-GGUF",
+      "fileName": "SmolVLM2-500M-Video-Instruct-Q8_0.gguf",
+      "fileName2": "mmproj-SmolVLM2-500M-Video-Instruct-Q8_0.gguf",
+      "size": 545593888,
+      "downloads": 34954,
+      "hfUrl": "https://huggingface.co/ggml-org/SmolVLM2-500M-Video-Instruct-GGUF"
+    },
+    {
+      "id": "bartowski--SmolLM2-1.7B-Instruct-GGUF--SmolLM2-1.7B-Instruct-Q2_K.gguf",
+      "name": "SmolLM2-1.7B-Instruct-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+      "fileName": "SmolLM2-1.7B-Instruct-Q2_K.gguf",
+      "size": 674583520,
+      "downloads": 27075,
+      "hfUrl": "https://huggingface.co/bartowski/SmolLM2-1.7B-Instruct-GGUF"
+    },
+    {
+      "id": "HuggingFaceTB--SmolLM2-1.7B-Instruct-GGUF--smollm2-1.7b-instruct-q4_k_m.gguf",
+      "name": "SmolLM2-1.7B-Instruct-GGUF (q4_k_m)",
+      "modality": "chat",
+      "hfRepo": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+      "fileName": "smollm2-1.7b-instruct-q4_k_m.gguf",
+      "size": 1055609536,
+      "downloads": 20526,
+      "hfUrl": "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF"
+    },
+    {
+      "id": "HuggingFaceTB--SmolLM2-360M-Instruct-GGUF--smollm2-360m-instruct-q8_0.gguf",
+      "name": "SmolLM2-360M-Instruct-GGUF (q8_0)",
+      "modality": "chat",
+      "hfRepo": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+      "fileName": "smollm2-360m-instruct-q8_0.gguf",
+      "size": 386404992,
+      "downloads": 19942,
+      "hfUrl": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct-GGUF"
+    },
+    {
+      "id": "bartowski--Qwen2.5-Coder-0.5B-Instruct-abliterated-GGUF--Qwen2.5-Coder-0.5B-Instruct-abliterated-Q4_0.gguf",
+      "name": "Qwen2.5-Coder-0.5B-Instruct-abliterated-GGUF (Q4_0)",
+      "modality": "chat",
+      "hfRepo": "bartowski/Qwen2.5-Coder-0.5B-Instruct-abliterated-GGUF",
+      "fileName": "Qwen2.5-Coder-0.5B-Instruct-abliterated-Q4_0.gguf",
+      "size": 352972576,
+      "downloads": 19351,
+      "hfUrl": "https://huggingface.co/bartowski/Qwen2.5-Coder-0.5B-Instruct-abliterated-GGUF"
+    },
+    {
+      "id": "unsloth--Qwen2.5-Coder-0.5B-Instruct-GGUF--Qwen2.5-Coder-0.5B-Instruct-Q2_K.gguf",
+      "name": "Qwen2.5-Coder-0.5B-Instruct-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "unsloth/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+      "fileName": "Qwen2.5-Coder-0.5B-Instruct-Q2_K.gguf",
+      "size": 338606944,
+      "downloads": 17871,
+      "hfUrl": "https://huggingface.co/unsloth/Qwen2.5-Coder-0.5B-Instruct-GGUF"
+    },
+    {
+      "id": "ggml-org--SmolVLM2-256M-Video-Instruct-GGUF",
+      "name": "SmolVLM2-256M-Video-Instruct-GGUF (Vision Pair)",
+      "modality": "image-text",
+      "hfRepo": "ggml-org/SmolVLM2-256M-Video-Instruct-GGUF",
+      "fileName": "SmolVLM2-256M-Video-Instruct-Q8_0.gguf",
+      "fileName2": "mmproj-SmolVLM2-256M-Video-Instruct-Q8_0.gguf",
+      "size": 278828000,
+      "downloads": 17762,
+      "hfUrl": "https://huggingface.co/ggml-org/SmolVLM2-256M-Video-Instruct-GGUF"
+    },
+    {
+      "id": "unsloth--Qwen2.5-Coder-0.5B-Instruct-128K-GGUF--Qwen2.5-Coder-0.5B-Instruct-Q2_K.gguf",
+      "name": "Qwen2.5-Coder-0.5B-Instruct-128K-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "unsloth/Qwen2.5-Coder-0.5B-Instruct-128K-GGUF",
+      "fileName": "Qwen2.5-Coder-0.5B-Instruct-Q2_K.gguf",
+      "size": 338607136,
+      "downloads": 17218,
+      "hfUrl": "https://huggingface.co/unsloth/Qwen2.5-Coder-0.5B-Instruct-128K-GGUF"
+    },
+    {
+      "id": "QuantFactory--SmolLM2-135M-GGUF--SmolLM2-135M.Q2_K.gguf",
+      "name": "SmolLM2-135M-GGUF (135M.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "QuantFactory/SmolLM2-135M-GGUF",
+      "fileName": "SmolLM2-135M.Q2_K.gguf",
+      "size": 88201184,
+      "downloads": 16065,
+      "hfUrl": "https://huggingface.co/QuantFactory/SmolLM2-135M-GGUF"
+    },
+    {
+      "id": "bartowski--Qwen2.5-Coder-0.5B-Instruct-GGUF--Qwen2.5-Coder-0.5B-Instruct-Q4_0.gguf",
+      "name": "Qwen2.5-Coder-0.5B-Instruct-GGUF (Q4_0)",
+      "modality": "chat",
+      "hfRepo": "bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+      "fileName": "Qwen2.5-Coder-0.5B-Instruct-Q4_0.gguf",
+      "size": 352972448,
+      "downloads": 8250,
+      "hfUrl": "https://huggingface.co/bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF"
+    },
+    {
+      "id": "mradermacher--Qwen2.5-0.5B-Instruct-abliterated-GGUF--Qwen2.5-0.5B-Instruct-abliterated.Q2_K.gguf",
+      "name": "Qwen2.5-0.5B-Instruct-abliterated-GGUF (abliterated.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "mradermacher/Qwen2.5-0.5B-Instruct-abliterated-GGUF",
+      "fileName": "Qwen2.5-0.5B-Instruct-abliterated.Q2_K.gguf",
+      "size": 338608000,
+      "downloads": 7902,
+      "hfUrl": "https://huggingface.co/mradermacher/Qwen2.5-0.5B-Instruct-abliterated-GGUF"
+    },
+    {
+      "id": "prithivMLmods--SmolLM2-135M-GGUF--SmolLM2-135M.Q4_K_M.gguf",
+      "name": "SmolLM2-135M-GGUF (135M.Q4_K_M)",
+      "modality": "chat",
+      "hfRepo": "prithivMLmods/SmolLM2-135M-GGUF",
+      "fileName": "SmolLM2-135M.Q4_K_M.gguf",
+      "size": 105453568,
+      "downloads": 7255,
+      "hfUrl": "https://huggingface.co/prithivMLmods/SmolLM2-135M-GGUF"
+    },
+    {
+      "id": "lmstudio-community--Qwen2.5-0.5B-Instruct-GGUF--Qwen2.5-0.5B-Instruct-Q4_K_M.gguf",
+      "name": "Qwen2.5-0.5B-Instruct-GGUF (Q4_K_M)",
+      "modality": "chat",
+      "hfRepo": "lmstudio-community/Qwen2.5-0.5B-Instruct-GGUF",
+      "fileName": "Qwen2.5-0.5B-Instruct-Q4_K_M.gguf",
+      "size": 397807936,
+      "downloads": 7174,
+      "hfUrl": "https://huggingface.co/lmstudio-community/Qwen2.5-0.5B-Instruct-GGUF"
+    },
+    {
+      "id": "ThomasBaruzier--Qwen2.5-0.5B-Instruct-GGUF--Qwen2.5-0.5B-Instruct-Q2_K.gguf",
+      "name": "Qwen2.5-0.5B-Instruct-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "ThomasBaruzier/Qwen2.5-0.5B-Instruct-GGUF",
+      "fileName": "Qwen2.5-0.5B-Instruct-Q2_K.gguf",
+      "size": 338607648,
+      "downloads": 7055,
+      "hfUrl": "https://huggingface.co/ThomasBaruzier/Qwen2.5-0.5B-Instruct-GGUF"
+    },
+    {
+      "id": "QuantFactory--tinyllama-15M-alpaca-finetuned-GGUF--tinyllama-15M-alpaca-finetuned.Q2_K.gguf",
+      "name": "tinyllama-15M-alpaca-finetuned-GGUF (finetuned.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "QuantFactory/tinyllama-15M-alpaca-finetuned-GGUF",
+      "fileName": "tinyllama-15M-alpaca-finetuned.Q2_K.gguf",
+      "size": 13717888,
+      "downloads": 6993,
+      "hfUrl": "https://huggingface.co/QuantFactory/tinyllama-15M-alpaca-finetuned-GGUF"
+    },
+    {
+      "id": "lmstudio-community--SmolLM2-1.7B-Instruct-GGUF--SmolLM2-1.7B-Instruct-Q4_K_M.gguf",
+      "name": "SmolLM2-1.7B-Instruct-GGUF (Q4_K_M)",
+      "modality": "chat",
+      "hfRepo": "lmstudio-community/SmolLM2-1.7B-Instruct-GGUF",
+      "fileName": "SmolLM2-1.7B-Instruct-Q4_K_M.gguf",
+      "size": 1055609536,
+      "downloads": 6659,
+      "hfUrl": "https://huggingface.co/lmstudio-community/SmolLM2-1.7B-Instruct-GGUF"
+    },
+    {
+      "id": "QuantFactory--SmolLM2-360M-GGUF--SmolLM2-360M.Q2_K.gguf",
+      "name": "SmolLM2-360M-GGUF (360M.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "QuantFactory/SmolLM2-360M-GGUF",
+      "fileName": "SmolLM2-360M.Q2_K.gguf",
+      "size": 218673152,
+      "downloads": 6644,
+      "hfUrl": "https://huggingface.co/QuantFactory/SmolLM2-360M-GGUF"
+    },
+    {
+      "id": "second-state--Qwen2.5-0.5B-Instruct-GGUF--Qwen2.5-0.5B-Instruct-Q2_K.gguf",
+      "name": "Qwen2.5-0.5B-Instruct-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "second-state/Qwen2.5-0.5B-Instruct-GGUF",
+      "fileName": "Qwen2.5-0.5B-Instruct-Q2_K.gguf",
+      "size": 338607424,
+      "downloads": 6134,
+      "hfUrl": "https://huggingface.co/second-state/Qwen2.5-0.5B-Instruct-GGUF"
+    },
+    {
+      "id": "QuantFactory--SmolLM2-135M-Instruct-GGUF--SmolLM2-135M-Instruct.Q2_K.gguf",
+      "name": "SmolLM2-135M-Instruct-GGUF (Instruct.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "QuantFactory/SmolLM2-135M-Instruct-GGUF",
+      "fileName": "SmolLM2-135M-Instruct.Q2_K.gguf",
+      "size": 88201792,
+      "downloads": 5966,
+      "hfUrl": "https://huggingface.co/QuantFactory/SmolLM2-135M-Instruct-GGUF"
+    },
+    {
+      "id": "mradermacher--Qwen2.5-0.5B-Instruct-GGUF--Qwen2.5-0.5B-Instruct.Q2_K.gguf",
+      "name": "Qwen2.5-0.5B-Instruct-GGUF (Instruct.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "mradermacher/Qwen2.5-0.5B-Instruct-GGUF",
+      "fileName": "Qwen2.5-0.5B-Instruct.Q2_K.gguf",
+      "size": 338607872,
+      "downloads": 5058,
+      "hfUrl": "https://huggingface.co/mradermacher/Qwen2.5-0.5B-Instruct-GGUF"
+    },
+    {
+      "id": "mradermacher--SmolLM2-135M-Instruct-GGUF--SmolLM2-135M-Instruct.Q2_K.gguf",
+      "name": "SmolLM2-135M-Instruct-GGUF (Instruct.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "mradermacher/SmolLM2-135M-Instruct-GGUF",
+      "fileName": "SmolLM2-135M-Instruct.Q2_K.gguf",
+      "size": 88202208,
+      "downloads": 4959,
+      "hfUrl": "https://huggingface.co/mradermacher/SmolLM2-135M-Instruct-GGUF"
+    },
+    {
+      "id": "unsloth--SmolLM2-360M-Instruct-GGUF--SmolLM2-360M-Instruct-Q2_K.gguf",
+      "name": "SmolLM2-360M-Instruct-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "unsloth/SmolLM2-360M-Instruct-GGUF",
+      "fileName": "SmolLM2-360M-Instruct-Q2_K.gguf",
+      "size": 218673760,
+      "downloads": 4791,
+      "hfUrl": "https://huggingface.co/unsloth/SmolLM2-360M-Instruct-GGUF"
+    },
+    {
+      "id": "legraphista--Qwen2.5-0.5B-Instruct-IMat-GGUF--Qwen2.5-0.5B-Instruct.Q2_K.gguf",
+      "name": "Qwen2.5-0.5B-Instruct-IMat-GGUF (Instruct.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "legraphista/Qwen2.5-0.5B-Instruct-IMat-GGUF",
+      "fileName": "Qwen2.5-0.5B-Instruct.Q2_K.gguf",
+      "size": 338607680,
+      "downloads": 4738,
+      "hfUrl": "https://huggingface.co/legraphista/Qwen2.5-0.5B-Instruct-IMat-GGUF"
+    },
+    {
+      "id": "ggml-org--SmolLM2-135M-GGUF--SmolLM2-135M-Q4_K_M.gguf",
+      "name": "SmolLM2-135M-GGUF (Q4_K_M)",
+      "modality": "chat",
+      "hfRepo": "ggml-org/SmolLM2-135M-GGUF",
+      "fileName": "SmolLM2-135M-Q4_K_M.gguf",
+      "size": 101016128,
+      "downloads": 4334,
+      "hfUrl": "https://huggingface.co/ggml-org/SmolLM2-135M-GGUF"
+    },
+    {
+      "id": "ExclusiveMoviesOfficial--Qwen2.5-0.5B-Instruct-GGUF--qwen2.5-0.5b-instruct-q2_k.gguf",
+      "name": "Qwen2.5-0.5B-Instruct-GGUF (q2_k)",
+      "modality": "chat",
+      "hfRepo": "ExclusiveMoviesOfficial/Qwen2.5-0.5B-Instruct-GGUF",
+      "fileName": "qwen2.5-0.5b-instruct-q2_k.gguf",
+      "size": 415182688,
+      "downloads": 4313,
+      "hfUrl": "https://huggingface.co/ExclusiveMoviesOfficial/Qwen2.5-0.5B-Instruct-GGUF"
+    },
+    {
+      "id": "QuantFactory--Qwen2.5-0.5B-Instruct-GGUF--Qwen2.5-0.5B-Instruct.Q2_K.gguf",
+      "name": "Qwen2.5-0.5B-Instruct-GGUF (Instruct.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "QuantFactory/Qwen2.5-0.5B-Instruct-GGUF",
+      "fileName": "Qwen2.5-0.5B-Instruct.Q2_K.gguf",
+      "size": 338607296,
+      "downloads": 3883,
+      "hfUrl": "https://huggingface.co/QuantFactory/Qwen2.5-0.5B-Instruct-GGUF"
+    },
+    {
+      "id": "unsloth--SmolLM2-1.7B-Instruct-GGUF--SmolLM2-1.7B-Instruct-Q2_K.gguf",
+      "name": "SmolLM2-1.7B-Instruct-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "unsloth/SmolLM2-1.7B-Instruct-GGUF",
+      "fileName": "SmolLM2-1.7B-Instruct-Q2_K.gguf",
+      "size": 674583200,
+      "downloads": 3591,
+      "hfUrl": "https://huggingface.co/unsloth/SmolLM2-1.7B-Instruct-GGUF"
+    },
+    {
+      "id": "TheBloke--TinyLlama-1.1B-intermediate-step-1431k-3T-GGUF--tinyllama-1.1b-intermediate-step-1431k-3t.Q2_K.gguf",
+      "name": "TinyLlama-1.1B-intermediate-step-1431k-3T-GGUF (3t.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "TheBloke/TinyLlama-1.1B-intermediate-step-1431k-3T-GGUF",
+      "fileName": "tinyllama-1.1b-intermediate-step-1431k-3t.Q2_K.gguf",
+      "size": 483116032,
+      "downloads": 2291,
+      "hfUrl": "https://huggingface.co/TheBloke/TinyLlama-1.1B-intermediate-step-1431k-3T-GGUF"
+    },
+    {
+      "id": "TheBloke--TinyLlama-1.1B-intermediate-step-715k-1.5T-GGUF--tinyllama-1.1b-intermediate-step-715k-1.5t.Q2_K.gguf",
+      "name": "TinyLlama-1.1B-intermediate-step-715k-1.5T-GGUF (1.5t.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "TheBloke/TinyLlama-1.1B-intermediate-step-715k-1.5T-GGUF",
+      "fileName": "tinyllama-1.1b-intermediate-step-715k-1.5t.Q2_K.gguf",
+      "size": 482142688,
+      "downloads": 2227,
+      "hfUrl": "https://huggingface.co/TheBloke/TinyLlama-1.1B-intermediate-step-715k-1.5T-GGUF"
+    },
+    {
+      "id": "TheBloke--TinyLlama-1.1B-intermediate-step-480k-1T-GGUF--tinyllama-1.1b-intermediate-step-480k-1t.Q2_K.gguf",
+      "name": "TinyLlama-1.1B-intermediate-step-480k-1T-GGUF (1t.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "TheBloke/TinyLlama-1.1B-intermediate-step-480k-1T-GGUF",
+      "fileName": "tinyllama-1.1b-intermediate-step-480k-1t.Q2_K.gguf",
+      "size": 482142688,
+      "downloads": 2092,
+      "hfUrl": "https://huggingface.co/TheBloke/TinyLlama-1.1B-intermediate-step-480k-1T-GGUF"
+    },
+    {
+      "id": "second-state--TinyLlama-1.1B-Chat-v1.0-GGUF--TinyLlama-1.1B-Chat-v1.0-Q2_K.gguf",
+      "name": "TinyLlama-1.1B-Chat-v1.0-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "second-state/TinyLlama-1.1B-Chat-v1.0-GGUF",
+      "fileName": "TinyLlama-1.1B-Chat-v1.0-Q2_K.gguf",
+      "size": 482143200,
+      "downloads": 2041,
+      "hfUrl": "https://huggingface.co/second-state/TinyLlama-1.1B-Chat-v1.0-GGUF"
+    },
+    {
+      "id": "TheBloke--TinyLlama-1.1B-1T-OpenOrca-GGUF--tinyllama-1.1b-1t-openorca.Q2_K.gguf",
+      "name": "TinyLlama-1.1B-1T-OpenOrca-GGUF (openorca.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "TheBloke/TinyLlama-1.1B-1T-OpenOrca-GGUF",
+      "fileName": "tinyllama-1.1b-1t-openorca.Q2_K.gguf",
+      "size": 482142688,
+      "downloads": 2038,
+      "hfUrl": "https://huggingface.co/TheBloke/TinyLlama-1.1B-1T-OpenOrca-GGUF"
+    },
+    {
+      "id": "duyntnet--TinyLlama-1.1B-Chat-v1.0-imatrix-GGUF--TinyLlama-1.1B-Chat-v1.0-Q2_K.gguf",
+      "name": "TinyLlama-1.1B-Chat-v1.0-imatrix-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "duyntnet/TinyLlama-1.1B-Chat-v1.0-imatrix-GGUF",
+      "fileName": "TinyLlama-1.1B-Chat-v1.0-Q2_K.gguf",
+      "size": 432131104,
+      "downloads": 1946,
+      "hfUrl": "https://huggingface.co/duyntnet/TinyLlama-1.1B-Chat-v1.0-imatrix-GGUF"
+    },
+    {
+      "id": "TheBloke--TinyLlama-1.1B-python-v0.1-GGUF--tinyllama-1.1b-python-v0.1.Q2_K.gguf",
+      "name": "TinyLlama-1.1B-python-v0.1-GGUF (v0.1.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "TheBloke/TinyLlama-1.1B-python-v0.1-GGUF",
+      "fileName": "tinyllama-1.1b-python-v0.1.Q2_K.gguf",
+      "size": 482142688,
+      "downloads": 1791,
+      "hfUrl": "https://huggingface.co/TheBloke/TinyLlama-1.1B-python-v0.1-GGUF"
+    },
+    {
+      "id": "mradermacher--malaysian-tinyllama-1.1b-16k-instructions-rag-GGUF--malaysian-tinyllama-1.1b-16k-instructions-rag.Q2_K.gguf",
+      "name": "malaysian-tinyllama-1.1b-16k-instructions-rag-GGUF (rag.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "mradermacher/malaysian-tinyllama-1.1b-16k-instructions-rag-GGUF",
+      "fileName": "malaysian-tinyllama-1.1b-16k-instructions-rag.Q2_K.gguf",
+      "size": 432132096,
+      "downloads": 1780,
+      "hfUrl": "https://huggingface.co/mradermacher/malaysian-tinyllama-1.1b-16k-instructions-rag-GGUF"
+    },
+    {
+      "id": "RichardErkhov--NicholasCorrado_-_tinyllama-1.1b-chat-v1.0-ui-math-coding-dpo-2-gguf--tinyllama-1.1b-chat-v1.0-ui-math-coding-dpo-2.Q2_K.gguf",
+      "name": "NicholasCorrado_-_tinyllama-1.1b-chat-v1.0-ui-math-coding-dpo-2-gguf (2.Q2_K)",
+      "modality": "chat",
+      "hfRepo": "RichardErkhov/NicholasCorrado_-_tinyllama-1.1b-chat-v1.0-ui-math-coding-dpo-2-gguf",
+      "fileName": "tinyllama-1.1b-chat-v1.0-ui-math-coding-dpo-2.Q2_K.gguf",
+      "size": 432132448,
+      "downloads": 1593,
+      "hfUrl": "https://huggingface.co/RichardErkhov/NicholasCorrado_-_tinyllama-1.1b-chat-v1.0-ui-math-coding-dpo-2-gguf"
+    },
+    {
+      "id": "mradermacher--TinyLlama-1.1B-32k-Instruct-i1-GGUF--TinyLlama-1.1B-32k-Instruct.i1-Q2_K.gguf",
+      "name": "TinyLlama-1.1B-32k-Instruct-i1-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "mradermacher/TinyLlama-1.1B-32k-Instruct-i1-GGUF",
+      "fileName": "TinyLlama-1.1B-32k-Instruct.i1-Q2_K.gguf",
+      "size": 432134048,
+      "downloads": 1474,
+      "hfUrl": "https://huggingface.co/mradermacher/TinyLlama-1.1B-32k-Instruct-i1-GGUF"
+    },
+    {
+      "id": "mradermacher--TinyLlama-1.1B-Chat-v1.0-i1-GGUF--TinyLlama-1.1B-Chat-v1.0.i1-Q2_K.gguf",
+      "name": "TinyLlama-1.1B-Chat-v1.0-i1-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "mradermacher/TinyLlama-1.1B-Chat-v1.0-i1-GGUF",
+      "fileName": "TinyLlama-1.1B-Chat-v1.0.i1-Q2_K.gguf",
+      "size": 432133024,
+      "downloads": 1428,
+      "hfUrl": "https://huggingface.co/mradermacher/TinyLlama-1.1B-Chat-v1.0-i1-GGUF"
+    },
+    {
+      "id": "mradermacher--Llama-68M-Chat-v1-i1-GGUF--Llama-68M-Chat-v1.i1-Q2_K.gguf",
+      "name": "Llama-68M-Chat-v1-i1-GGUF (Q2_K)",
+      "modality": "chat",
+      "hfRepo": "mradermacher/Llama-68M-Chat-v1-i1-GGUF",
+      "fileName": "Llama-68M-Chat-v1.i1-Q2_K.gguf",
+      "size": 35880096,
+      "downloads": 621,
+      "hfUrl": "https://huggingface.co/mradermacher/Llama-68M-Chat-v1-i1-GGUF"
+    },
+    {
+      "id": "afrideva--Llama-68M-Chat-v1-GGUF--llama-68m-chat-v1.q2_k.gguf",
+      "name": "Llama-68M-Chat-v1-GGUF (v1.q2_k)",
+      "modality": "chat",
+      "hfRepo": "afrideva/Llama-68M-Chat-v1-GGUF",
+      "fileName": "llama-68m-chat-v1.q2_k.gguf",
+      "size": 35876672,
+      "downloads": 593,
+      "hfUrl": "https://huggingface.co/afrideva/Llama-68M-Chat-v1-GGUF"
+    }
+  ]
+}
