@@ -1,0 +1,91 @@
+name: Train Character LoRA from Feedback
+
+on:
+  push:
+    paths:
+      - 'feedback.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  train-lora:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install lightweight training & GGUF tools
+        run: |
+          pip install --quiet torch --index-url https://pytorch.org
+          pip install --quiet transformers peft datasets accelerate gguf sentencepiece
+
+      - name: Clone llama.cpp for LoRA GGUF converter
+        run: git clone --depth 1 https://github.com /tmp/llama.cpp
+
+      - name: Train LoRA & Export character-lora.gguf
+        run: |
+          python3 - <<'PY'
+          import json, os, torch
+          from datasets import Dataset
+          from transformers import AutoTokenizer, AutoModelForCausalLM, TrainingArguments, Trainer
+          from peft import LoraConfig, get_peft_model
+
+          BASE_MODEL = "HuggingFaceTB/SmolLM2-135M-Instruct"
+          fb_path = "feedback.json"
+          rows = []
+          if os.path.exists(fb_path):
+              data = json.load(open(fb_path))
+              pool = data.get("sharedFeedbackPool", data) if isinstance(data, dict) else data
+              for item in pool:
+                  if item.get("score", 0) > 0 and item.get("prompt") and item.get("reply"):
+                      text = f"<|im_start|>user\n{item['prompt']}<|im_end|>\n<|im_start|>assistant\n{item['reply']}<|im_end|>"
+                      rows.append({"text": text})
+
+          if not rows:
+              rows = [{"text": "<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\nHey hey! Great to see you!<|im_end|>"}]
+
+          tok = AutoTokenizer.from_pretrained(BASE_MODEL)
+          if tok.pad_token is None:
+              tok.pad_token = tok.eos_token
+
+          model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, torch_dtype=torch.float32)
+          lora = LoraConfig(r=4, lora_alpha=8, target_modules=["q_proj", "v_proj"], lora_dropout=0.05, task_type="CAUSAL_LM")
+          model = get_peft_model(model, lora)
+
+          def tok_fn(batch):
+              enc = tok(batch["text"], truncation=True, max_length=192, padding="max_length")
+              enc["labels"] = enc["input_ids"].copy()
+              return enc
+
+          ds = Dataset.from_list(rows).map(tok_fn, batched=True, remove_columns=["text"])
+          args = TrainingArguments(
+              output_dir="/tmp/lora-out",
+              per_device_train_batch_size=2,
+              max_steps=min(40, max(10, len(rows) * 3)),
+              learning_rate=2e-4,
+              logging_steps=10,
+              save_strategy="no",
+              report_to="none",
+          )
+          Trainer(model=model, args=args, train_dataset=ds).train()
+          model.save_pretrained("/tmp/lora-adapter")
+          PY
+          mkdir -p latest
+          python3 /tmp/llama.cpp/convert_lora_to_gguf.py /tmp/lora-adapter \
+            --base HuggingFaceTB/SmolLM2-135M-Instruct \
+            --outfile latest/character-lora.gguf \
+            --outtype f16
+
+      - name: Commit updated character-lora.gguf
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add latest/character-lora.gguf
+          git commit -m "chore: update character-lora.gguf from community feedback" || exit 0
+          git push
