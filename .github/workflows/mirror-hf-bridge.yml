@@ -1,0 +1,115 @@
+name: Mirror Hugging Face Model to Bridge
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_id:
+        description: 'Short folder ID (e.g. smollm2-135m or llama-68m)'
+        required: true
+        default: 'smollm2-135m'
+      display_name:
+        description: 'Display name in deck'
+        required: true
+        default: 'SmolLM2-135M-Instruct (Q8_0)'
+      modality:
+        description: 'chat | image-text | image-gen'
+        required: true
+        default: 'chat'
+      hf_repo:
+        description: 'Hugging Face repo (e.g. bartowski/SmolLM2-135M-Instruct-GGUF)'
+        required: true
+        default: 'bartowski/SmolLM2-135M-Instruct-GGUF'
+      hf_filename:
+        description: 'Exact filename on Hugging Face'
+        required: true
+        default: 'SmolLM2-135M-Instruct-Q8_0.gguf'
+      tags:
+        description: 'Comma-separated search tags'
+        required: false
+        default: 'fast,mobile,chat,135m'
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download from Hugging Face & Split Into 45MB Bridge Chunks
+        env:
+          MODEL_ID: ${{ github.event.inputs.model_id }}
+          DISPLAY_NAME: ${{ github.event.inputs.display_name }}
+          MODALITY: ${{ github.event.inputs.modality }}
+          HF_REPO: ${{ github.event.inputs.hf_repo }}
+          HF_FILENAME: ${{ github.event.inputs.hf_filename }}
+          TAGS: ${{ github.event.inputs.tags }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          mid = os.environ["MODEL_ID"].strip()
+          name = os.environ["DISPLAY_NAME"].strip()
+          mod = os.environ["MODALITY"].strip()
+          repo = os.environ["HF_REPO"].strip()
+          fname = os.environ["HF_FILENAME"].strip()
+          tags = [t.strip() for t in os.environ["TAGS"].split(",") if t.strip()]
+
+          url = f"https://huggingface.co{repo}/resolve/main/{fname}"
+          tmp_file = f"/tmp/{os.path.basename(fname)}"
+          print("Downloading:", url)
+          urllib.request.urlretrieve(url, tmp_file)
+
+          total_size = os.path.getsize(tmp_file)
+          chunk_size = 45 * 1024 * 1024  # 45 MB (safe for GitHub 100MB & esm.sh CDN)
+          out_dir = f"models/{mid}"
+          os.makedirs(out_dir, exist_ok=True)
+
+          # Clean old parts if updating an existing model_id
+          for old in os.listdir(out_dir):
+              os.remove(os.path.join(out_dir, old))
+
+          parts = []
+          with open(tmp_file, "rb") as f:
+              idx = 0
+              while True:
+                  buf = f.read(chunk_size)
+                  if not buf:
+                      break
+                  part_name = f"part_{idx:02d}.bin"
+                  with open(os.path.join(out_dir, part_name), "wb") as pf:
+                      pf.write(buf)
+                  parts.append(f"models/{mid}/{part_name}")
+                  idx += 1
+
+          cat_path = "catalog.json"
+          if os.path.exists(cat_path):
+              catalog = json.load(open(cat_path))
+          else:
+              catalog = {"version": 1, "models": []}
+
+          catalog["models"] = [m for m in catalog.get("models", []) if m.get("id") != mid]
+          catalog["models"].append({
+              "id": mid,
+              "name": name,
+              "modality": mod,
+              "fileName": os.path.basename(fname),
+              "size": total_size,
+              "parts": parts,
+              "hfUrl": f"https://huggingface.co{repo}",
+              "tags": tags,
+          })
+
+          with open(cat_path, "w") as cf:
+              json.dump(catalog, cf, indent=2)
+          print(f"Mirrored {fname} ({total_size} bytes) into {len(parts)} chunks.")
+          PY
+
+      - name: Commit mirrored model chunks & updated catalog.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@github.com"
+          git add catalog.json models/
+          git commit -m "feat(bridge): mirror ${{ github.event.inputs.model_id }}" || exit 0
+          git push
