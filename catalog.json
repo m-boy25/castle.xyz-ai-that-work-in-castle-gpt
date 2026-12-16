@@ -2,22 +2,18 @@
   "version": 1,
   "models": [
     {
-      "id": "smollm2-135m",
-      "name": "SmolLM2-135M-Instruct (Q8_0)",
-      "modality": "chat",
-      "size": "145 MB",
-      "file": "SmolLM2-135M-Instruct-Q8_0.gguf",
-      "hfUrl": "https://huggingface.co",
-      "tags": ["fast", "mobile", "chat", "135m", "small"]
-    },
-    {
       "id": "smollm2-360m",
       "name": "SmolLM2-360M-Instruct (Q4_K_M)",
       "modality": "chat",
       "size": "220 MB",
       "file": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
       "hfUrl": "https://huggingface.co",
-      "tags": ["balanced", "chat", "360m", "smart"]
+      "tags": [
+        "balanced",
+        "chat",
+        "360m",
+        "smart"
+      ]
     },
     {
       "id": "qwen25-05b",
@@ -26,7 +22,13 @@
       "size": "398 MB",
       "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
       "hfUrl": "https://huggingface.co",
-      "tags": ["smart", "chat", "500m", "qwen", "jokes"]
+      "tags": [
+        "smart",
+        "chat",
+        "500m",
+        "qwen",
+        "jokes"
+      ]
     },
     {
       "id": "smolvlm-256m",
@@ -35,7 +37,13 @@
       "size": "279 MB",
       "file": "SmolVLM-256M-Instruct-Q8_0.gguf + mmproj-SmolVLM-256M-Instruct-Q8_0.gguf",
       "hfUrl": "https://huggingface.co",
-      "tags": ["vision", "image-to-text", "camera", "photo", "256m"]
+      "tags": [
+        "vision",
+        "image-to-text",
+        "camera",
+        "photo",
+        "256m"
+      ]
     },
     {
       "id": "sd-turbo-ort",
@@ -44,7 +52,34 @@
       "size": "2.34 GB",
       "file": "text_encoder.onnx, unet.onnx, vae_decoder.onnx, vocab.json, merges.txt",
       "hfUrl": "https://huggingface.co",
-      "tags": ["image", "draw", "paint", "webgpu", "diffusion", "sd-turbo"]
+      "tags": [
+        "image",
+        "draw",
+        "paint",
+        "webgpu",
+        "diffusion",
+        "sd-turbo"
+      ]
+    },
+    {
+      "id": "smollm2-135m",
+      "name": "SmolLM2-135M-Instruct (Q8_0)",
+      "modality": "chat",
+      "fileName": "SmolLM2-135M-Instruct-Q8_0.gguf",
+      "size": 144811360,
+      "parts": [
+        "models/smollm2-135m/part_00.bin",
+        "models/smollm2-135m/part_01.bin",
+        "models/smollm2-135m/part_02.bin",
+        "models/smollm2-135m/part_03.bin"
+      ],
+      "hfUrl": "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF",
+      "tags": [
+        "fast",
+        "mobile",
+        "chat",
+        "135m"
+      ]
     }
   ]
 }
