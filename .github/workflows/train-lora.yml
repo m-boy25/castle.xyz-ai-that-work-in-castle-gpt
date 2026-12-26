@@ -55,9 +55,12 @@ jobs:
           if tok.pad_token is None:
               tok.pad_token = tok.eos_token
 
-          model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, dtype=torch.float32)
+          base = AutoModelForCausalLM.from_pretrained(BASE_MODEL, dtype=torch.float32)
+          base.save_pretrained("/tmp/base-model")
+          tok.save_pretrained("/tmp/base-model")
+
           lora = LoraConfig(r=4, lora_alpha=8, target_modules=["q_proj", "v_proj"], lora_dropout=0.05, task_type="CAUSAL_LM")
-          model = get_peft_model(model, lora)
+          model = get_peft_model(base, lora)
 
           def tok_fn(batch):
               enc = tok(batch["text"], truncation=True, max_length=192, padding="max_length")
@@ -79,7 +82,7 @@ jobs:
           PY
           mkdir -p latest
           python3 /tmp/llama.cpp/convert_lora_to_gguf.py /tmp/lora-adapter \
-            --base HuggingFaceTB/SmolLM2-135M-Instruct \
+            --base /tmp/base-model \
             --outfile latest/character-lora.gguf \
             --outtype f16
 
