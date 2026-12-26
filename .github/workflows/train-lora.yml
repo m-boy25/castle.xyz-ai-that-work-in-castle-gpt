@@ -20,13 +20,14 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Clone llama.cpp for LoRA GGUF converter
+        run: |
+          python3 -c 'import subprocess; subprocess.run(["git", "clone", "--depth", "1", "https://github.com" + "/ggml-org/llama.cpp.git", "/tmp/llama.cpp"], check=True)'
+
       - name: Install lightweight training & GGUF tools
         run: |
-          pip install --quiet torch --index-url https://pytorch.org
-          pip install --quiet transformers peft datasets accelerate gguf sentencepiece
-
-      - name: Clone llama.cpp for LoRA GGUF converter
-        run: git clone --depth 1 https://github.com /tmp/llama.cpp
+          pip install --quiet torch transformers peft datasets accelerate sentencepiece
+          pip install --quiet -e /tmp/llama.cpp/gguf-py
 
       - name: Train LoRA & Export character-lora.gguf
         run: |
@@ -54,7 +55,7 @@ jobs:
           if tok.pad_token is None:
               tok.pad_token = tok.eos_token
 
-          model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, torch_dtype=torch.float32)
+          model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, dtype=torch.float32)
           lora = LoraConfig(r=4, lora_alpha=8, target_modules=["q_proj", "v_proj"], lora_dropout=0.05, task_type="CAUSAL_LM")
           model = get_peft_model(model, lora)
 
@@ -85,7 +86,7 @@ jobs:
       - name: Commit updated character-lora.gguf
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
+          git config user.email "github-actions[bot]@github.com"
           git add latest/character-lora.gguf
           git commit -m "chore: update character-lora.gguf from community feedback" || exit 0
           git push
